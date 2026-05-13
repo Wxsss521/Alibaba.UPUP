@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>温州向上聊外贸</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #fafafa;
+            color: #171717;
+            line-height: 1.6;
+            max-width: 480px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #f5f5f5;
+            padding: 12px 16px;
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold; font-size: 16px;
+        }
+        .logo-text { font-weight: 600; font-size: 15px; }
+
+        /* Hero */
+        .hero {
+            padding: 40px 20px 32px;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+            text-align: center;
+        }
+        .badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px;
+            background: #fff7ed; color: #c2410c;
+            border-radius: 20px; font-size: 12px; font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
+            margin-bottom: 16px;
+        }
+        .hero h1 span {
+            background: linear-gradient(to right, #f97316, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 14px; color: #525252; margin-bottom: 24px; line-height: 1.7; }
+        .hero-btns { display: flex; flex-direction: column; gap: 12px; }
+        .btn-primary {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 24px;
+            background: #f97316; color: white;
+            border-radius: 12px; font-size: 15px; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(249,115,22,0.3);
+        }
+        .btn-secondary {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 14px 24px;
+            background: white; color: #171717;
+            border-radius: 12px; font-size: 15px; font-weight: 600;
+            border: 1px solid #e5e5e5;
+        }
+        .trust-badges {
+            display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+            margin-top: 24px;
+        }
+        .trust-badges span {
+            display: flex; align-items: center; gap: 4px;
+            font-size: 12px; color: #737373;
+        }
+        .trust-badges .check { color: #f97316; font-weight: bold; }
+
+        /* Stats */
+        .stats {
+            padding: 24px 20px;
+            background: white;
+            border-top: 1px solid #f5f5f5;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .stat-item { text-align: center; padding: 12px; }
+        .stat-value { font-size: 24px; font-weight: 700; color: #171717; }
+        .stat-label { font-size: 12px; color: #737373; margin-top: 4px; }
+
+        /* Section */
+        .section { padding: 32px 20px; }
+        .section-title { text-align: center; margin-bottom: 24px; }
+        .section-title h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+        .section-title p { font-size: 14px; color: #525252; }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e5e5e5;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+        .card-icon {
+            width: 44px; height: 44px;
+            background: #fff7ed; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 14px;
+        }
+        .card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+        .card p { font-size: 13px; color: #525252; margin-bottom: 12px; line-height: 1.6; }
+        .card-link {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-size: 13px; color: #ea580c; font-weight: 500;
+        }
+
+        /* About */
+        .about-img {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: #f5f5f5;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+        .about-content .tag {
+            display: inline-flex; padding: 4px 10px;
+            background: #fff7ed; color: #c2410c;
+            border-radius: 12px; font-size: 12px; font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .about-content h2 { font-size: 22px; font-weight: 700; margin-bottom: 16px; line-height: 1.3; }
+        .about-content p { font-size: 14px; color: #525252; margin-bottom: 12px; }
+        .assoc-card {
+            margin-top: 20px; padding: 16px;
+            background: #fafafa; border-radius: 12px;
+        }
+        .assoc-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        .assoc-card p { font-size: 12px; color: #525252; margin-bottom: 10px; }
+        .assoc-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .assoc-tag {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 6px 10px; background: white; border: 1px solid #e5e5e5;
+            border-radius: 16px; font-size: 12px; color: #404040;
+        }
+
+        /* Case Cards */
+        .case-card .case-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px;
+        }
+        .case-tag {
+            padding: 3px 10px; background: #f5f5f5; border-radius: 12px;
+            font-size: 11px; color: #404040;
+        }
+        .case-result { font-size: 28px; font-weight: 700; color: #f97316; margin-bottom: 8px; }
+        .case-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .case-card p { font-size: 13px; color: #525252; }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .contact h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; color: white; }
+        .contact p { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 28px; line-height: 1.7; }
+        .qr-card {
+            background: white; border-radius: 16px; padding: 24px;
+            max-width: 280px; margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+        .qr-placeholder {
+            width: 160px; height: 160px;
+            background: #f5f5f5; border-radius: 12px;
+            margin: 0 auto 14px; overflow: hidden;
+        }
+        .qr-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+        .qr-card .name { font-weight: 600; color: #171717; margin-bottom: 2px; font-size: 15px; }
+        .qr-card .wechat { font-size: 12px; color: #737373; margin-bottom: 14px; }
+        .qr-card .contacts {
+            display: flex; justify-content: center; gap: 12px;
+            font-size: 12px; color: #525252;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a0a;
+            color: #a3a3a3;
+            padding: 32px 20px 24px;
+            text-align: center;
+        }
+        .footer-brand {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            margin-bottom: 12px;
+        }
+        .footer-brand .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold; font-size: 14px;
+        }
+        .footer-brand span { color: white; font-weight: 600; font-size: 14px; }
+        .footer p { font-size: 12px; color: #737373; margin-bottom: 8px; }
+        .footer-bottom {
+            border-top: 1px solid #262626;
+            padding-top: 16px;
+            font-size: 11px; color: #525252;
+        }
+
+        /* Services Section */
+        .service-card { position: relative; }
+        .service-card.popular { border-color: #fb923c; box-shadow: 0 0 20px rgba(249,115,22,0.15); }
+        .popular-badge {
+            position: absolute; top: -8px; left: 16px;
+            background: #f97316; color: white;
+            padding: 2px 10px; border-radius: 10px;
+            font-size: 11px; font-weight: 500;
+        }
+        .service-price {
+            display: flex; align-items: baseline; gap: 6px;
+            margin-bottom: 12px;
+        }
+        .service-price .price { font-size: 24px; font-weight: 700; color: #f97316; }
+        .service-price .duration { font-size: 12px; color: #737373; }
+        .service-features { list-style: none; margin-bottom: 16px; }
+        .service-features li {
+            display: flex; align-items: flex-start; gap: 6px;
+            font-size: 12px; color: #404040; margin-bottom: 6px;
+        }
+        .service-features .check { color: #f97316; font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+        .service-btn {
+            display: block; text-align: center; padding: 12px;
+            border-radius: 10px; font-size: 14px; font-weight: 600;
+        }
+        .service-btn.primary { background: #f97316; color: white; }
+        .service-btn.secondary { background: #fff7ed; color: #ea580c; }
+
+        /* Blog */
+        .blog-card .blog-meta {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+        }
+        .blog-card .blog-tag {
+            padding: 3px 10px; background: #fff7ed; color: #c2410c;
+            border-radius: 10px; font-size: 11px; font-weight: 500;
+        }
+        .blog-card .blog-date { font-size: 11px; color: #a3a3a3; }
+        .blog-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; line-height: 1.4; }
+        .blog-card p { font-size: 13px; color: #525252; line-height: 1.6; }
+
+        /* Scroll animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">向</div>
+                <span class="logo-text">温州向上聊外贸</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="badge">
+            <span style="font-size: 12px;">&#9733;</span>
+            阿里巴巴国际站资深客户经理
+        </div>
+        <h1>帮助温州工厂通过阿里国际站<br><span>拿下海外订单</span></h1>
+        <p>8年一线实战经验 · 服务300+工厂 · 累计促成超5000万美金订单<br>用真实案例说话，用可复制的方法帮你拿到结果</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn-primary">
+                预约免费诊断
+                <span>&#8594;</span>
+            </a>
+            <a href="#cases" class="btn-secondary">查看客户案例</a>
+        </div>
+        <div class="trust-badges">
+            <span><span class="check">&#10003;</span> 卫浴协会合作</span>
+            <span><span class="check">&#10003;</span> 汽摩配协会合作</span>
+            <span><span class="check">&#10003;</span> 温州产业带深耕</span>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">300+</div>
+                <div class="stat-label">服务工厂数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">5000万+</div>
+                <div class="stat-label">促成订单(美金)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">50+</div>
+                <div class="stat-label">覆盖国家地区</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">8年+</div>
+                <div class="stat-label">行业经验</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="about-img">
+            <img src="./photo.jpg" alt="吴向上">
+        </div>
+        <div class="about-content">
+            <span class="tag">关于我</span>
+            <h2>我是吴向上<br>你的外贸增长伙伴</h2>
+            <p>作为阿里巴巴国际站资深客户经理，我深耕温州产业带8年，亲眼见证了数百家工厂从"不会做外贸"到"订单接到手软"的转变。</p>
+            <p>我服务的行业涵盖<strong>电气、鞋服、汽摩配、泵阀</strong>等温州优势产业，累计帮助客户促成超过<strong>5000万美金</strong>的海外订单。</p>
+            <p>不同于纯理论的培训，我分享的每一个方法都经过真实案例验证。我的目标是帮你<strong>少走弯路，快速见效</strong>。</p>
+            <div class="assoc-card">
+                <h3>&#127970; 协会合作资源</h3>
+                <p>与温州本地行业协会深度合作，为会员企业提供专属外贸支持</p>
+                <div class="assoc-tags">
+                    <span class="assoc-tag">温州市卫浴行业协会</span>
+                    <span class="assoc-tag">温州市汽摩配行业协会</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" style="background: #fafafa;" id="services">
+        <div class="section-title">
+            <h2>我能为你提供什么</h2>
+            <p>从店铺诊断到年度顾问，全方位支持你的外贸增长</p>
+        </div>
+
+        <div class="card service-card popular">
+            <span class="popular-badge">最受欢迎</span>
+            <div class="card-icon" style="margin-top: 8px;">
+                <span style="font-size: 24px;">&#128200;</span>
+            </div>
+            <h3>月度运营陪跑</h3>
+            <p style="font-size: 12px; color: #737373; margin-bottom: 10px;">手把手教你拿到结果</p>
+            <div class="service-price">
+                <span class="price">¥3,999/月</span>
+                <span class="duration">持续跟进</span>
+            </div>
+            <ul class="service-features">
+                <li><span class="check">&#10003;</span> 每周1次运营会议</li>
+                <li><span class="check">&#10003;</span> 关键词持续优化和拓展</li>
+                <li><span class="check">&#10003;</span> P4P出价策略动态调整</li>
+                <li><span class="check">&#10003;</span> 产品发布和优化指导</li>
+                <li><span class="check">&#10003;</span> 月度数据复盘报告</li>
+                <li><span class="check">&#10003;</span> 随时微信答疑</li>
+            </ul>
+            <a href="#contact" class="service-btn primary">立即预约</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="card-icon">
+                <span style="font-size: 24px;">&#128269;</span>
+            </div>
+            <h3>1对1店铺诊断</h3>
+            <div class="service-price">
+                <span class="price">¥299</span>
+                <span class="duration">60分钟</span>
+            </div>
+            <p>深度分析你的国际站店铺，找出询盘流失的关键原因，提供可落地的优化方案。</p>
+            <a href="#contact" class="service-btn secondary">了解详情</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="card-icon">
+                <span style="font-size: 24px;">&#128101;</span>
+            </div>
+            <h3>企业内训</h3>
+            <div class="service-price">
+                <span class="price">¥8,000/场</span>
+                <span class="duration">1天</span>
+            </div>
+            <p>为你的外贸团队定制培训课程，从平台操作到客户跟进，全面提升团队能力。</p>
+            <a href="#contact" class="service-btn secondary">了解详情</a>
+        </div>
+
+        <div class="card service-card">
+            <div class="card-icon">
+                <span style="font-size: 24px;">&#127760;</span>
+            </div>
+            <h3>年度顾问</h3>
+            <div class="service-price">
+                <span class="price">¥39,999/年</span>
+                <span class="duration">全年服务</span>
+            </div>
+            <p>适合有明确增长目标的企业，提供全年战略级支持，包括市场分析、竞品研究等。</p>
+            <a href="#contact" class="service-btn secondary">了解详情</a>
+        </div>
+    </section>
+
+    <!-- Cases -->
+    <section class="section" id="cases">
+        <div class="section-title">
+            <h2>真实客户案例</h2>
+            <p>每一个数据背后，都是真实的增长故事</p>
+        </div>
+
+        <div class="card case-card">
+            <div class="case-header">
+                <span class="case-tag">电气</span>
+                <span class="case-tag" style="background: #fff7ed; color: #c2410c;">询盘增长</span>
+            </div>
+            <div class="case-result">+400%</div>
+            <h3>乐清电气厂90天询盘增长400%</h3>
+            <p>从月均询盘不足50到突破200，通过关键词优化+旺铺升级+P4P精准投放实现爆发式增长。</p>
+        </div>
+
+        <div class="card case-card">
+            <div class="case-header">
+                <span class="case-tag">鞋服</span>
+                <span class="case-tag" style="background: #fff7ed; color: #c2410c;">大单成交</span>
+            </div>
+            <div class="case-result">200万美金</div>
+            <h3>温州鞋厂3个月拿下德国大客户</h3>
+            <p>通过精准的买家画像分析和定向开发，成功签约年采购额200万美金的德国品牌商。</p>
+        </div>
+
+        <div class="card case-card">
+            <div class="case-header">
+                <span class="case-tag">汽摩配</span>
+                <span class="case-tag" style="background: #fff7ed; color: #c2410c;">转化提升</span>
+            </div>
+            <div class="case-result">+117%</div>
+            <h3>瑞安汽配企业询盘转化率翻倍</h3>
+            <p>优化产品详情页+询盘回复话术升级，将询盘到成交的转化率从3%提升到6.5%。</p>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="section" style="background: #fafafa;" id="blog">
+        <div class="section-title">
+            <h2>外贸实战笔记</h2>
+            <p>来自一线的运营经验和行业洞察</p>
+        </div>
+
+        <div class="card blog-card">
+            <div class="blog-meta">
+                <span class="blog-tag">运营技巧</span>
+                <span class="blog-date">2026年5月</span>
+            </div>
+            <h3>P4P投放：90%卖家浪费预算的3个误区</h3>
+            <p>很多卖家P4P效果不好，不是预算不够，而是投放策略出了问题。</p>
+        </div>
+
+        <div class="card blog-card">
+            <div class="blog-meta">
+                <span class="blog-tag">产业洞察</span>
+                <span class="blog-date">2026年4月</span>
+            </div>
+            <h3>2026温州电气产业出海趋势：哪些品类最有机会？</h3>
+            <p>基于阿里国际站后台数据和行业调研，分析温州电气品类在海外市场的机会点。</p>
+        </div>
+
+        <div class="card blog-card">
+            <div class="blog-meta">
+                <span class="blog-tag">新手指南</span>
+                <span class="blog-date">2026年3月</span>
+            </div>
+            <h3>国际站新店开业：前30天必须完成的10件事</h3>
+            <p>新店开张头30天是黄金期，做对了后面事半功倍。</p>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>准备好开始了吗？</h2>
+        <p>添加我的微信，获取一份免费的店铺诊断报告<br>让我们一起聊聊怎么帮你的工厂拿到更多海外订单</p>
+        <div class="qr-card">
+            <div class="qr-placeholder">
+                <img src="./qrcode.png" alt="微信二维码">
+            </div>
+            <div class="name">扫码添加微信</div>
+            <div class="wechat">微信号: Alibaba-UP</div>
+            <div class="contacts">
+                <span>&#128222; 135-8756-5299</span>
+                <span>&#128231; 邮件联系</span>
+            </div>
+        </div>
+        <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 24px;">工作日 9:00-18:00 在线响应，通常30分钟内回复</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">
+            <div class="logo-icon">向</div>
+            <span>温州向上聊外贸</span>
+        </div>
+        <p>阿里国际站资深客户经理<br>专注温州产业带企业出海</p>
+        <div class="footer-bottom">
+            &#169; 2026 温州向上聊外贸. All rights reserved.<br>
+            阿里巴巴国际站资深客户经理 · 吴向上
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .stat-item').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
